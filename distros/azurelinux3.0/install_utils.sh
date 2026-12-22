@@ -18,7 +18,7 @@ if [[ -f "$tdnf_repogpgcheck_config" ]]; then
 fi
 
 # Install Kernel dependencies
-if [ "$ARCHITECTURE" = "aarch64" ]; then
+if [ "$HWE_KERNEL" = "true" ]; then
     dnf install -y kernel-hwe-devel-$(uname -r) \
                 kernel-hwe-drivers-gpu-$(uname -r) \
                 kernel-headers

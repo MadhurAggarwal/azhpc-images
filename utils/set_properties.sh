@@ -65,6 +65,7 @@ elif [[ $DISTRIBUTION == almalinux* ]]; then
 elif [[ $DISTRIBUTION == "azurelinux3.0" ]]; then
     dnf install -y jq
     export MODULE_FILES_DIRECTORY=/usr/share/Modules/modulefiles
+    export HWE_KERNEL=$(rpm -q "kernel-hwe-$(uname -r)" &>/dev/null && echo true || echo false)
 else
     # Rocky Linux, RHEL, and other RHEL-family distros
     dnf install -y jq

@@ -20,7 +20,7 @@ if [[ $DISTRIBUTION == "azurelinux3.0" ]]; then
         automake \
         autoconf
     
-    if [ "$ARCHITECTURE" = "aarch64" ]; then
+    if [ "$HWE_KERNEL" = "true" ]; then
         dnf install -y mlnx-ofa_kernel \
                     mlnx-ofa_kernel-hwe-modules \
                     mlnx-ofa_kernel-hwe-devel \
@@ -33,7 +33,7 @@ if [[ $DISTRIBUTION == "azurelinux3.0" ]]; then
                     xpmem \
                     xpmem-hwe-modules
     else
-        # KNEM is x86_64-only: arm64 follows DOCA 3.5.0, which no longer ships it.
+        # KNEM is DOCA 3.2.3 only; DOCA 3.5.0 (HWE kernel) no longer ships it.
         dnf install -y mlnx-ofa_kernel \
                     mlnx-ofa_kernel-modules \
                     mlnx-ofa_kernel-devel \
@@ -80,7 +80,7 @@ if [[ $DISTRIBUTION == "azurelinux3.0" ]]; then
 fi
 
 # Extract mofed version from mlnx-ofa_kernel-devel package
-if [ "$ARCHITECTURE" = "aarch64" ]; then
+if [ "$HWE_KERNEL" = "true" ]; then
     MOFED_VERSION=$(sudo dnf list installed | grep mlnx-ofa_kernel-hwe-devel | sed 's/.*\s\+\([0-9.]\+-[0-9]\+\)_.*/\1/')
 else
     MOFED_VERSION=$(sudo dnf list installed | grep mlnx-ofa_kernel-devel | sed 's/.*\s\+\([0-9.]\+-[0-9]\+\)_.*/\1/')
